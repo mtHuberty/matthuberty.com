@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -14,7 +15,8 @@
   <meta property="og:site_name" content="Huberty Family">
   <meta property="og:url" content="https://matthuberty.com/wishlist/playset/index.html">
   <meta property="og:title" content="Backyard Playset for the Boys | Family Gift">
-  <meta property="og:description" content="Mom and Dad are getting the playset for the boys! If you'd like to chip in toward it as a family gift, chip in here.">
+  <meta property="og:description"
+    content="Mom and Dad are getting the playset for the boys! If you'd like to chip in toward it as a family gift, chip in here.">
   <meta property="og:image" content="https://matthuberty.com/wishlist/playset/assets/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,7 +26,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://matthuberty.com/wishlist/playset/index.html">
   <meta name="twitter:title" content="Backyard Playset for the Boys | Family Gift">
-  <meta name="twitter:description" content="Mom and Dad are getting the playset for the boys! If you'd like to chip in toward it as a family gift, chip in here.">
+  <meta name="twitter:description"
+    content="Mom and Dad are getting the playset for the boys! If you'd like to chip in toward it as a family gift, chip in here.">
   <meta name="twitter:image" content="https://matthuberty.com/wishlist/playset/assets/og-preview.jpg">
 
   <!-- Tailwind CSS -->
@@ -57,19 +60,24 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
     .font-serif-title {
       font-family: 'Playfair Display', serif;
     }
   </style>
 </head>
-<body class="bg-stone-100 text-stone-800 antialiased min-h-screen pb-20 selection:bg-forest-100 selection:text-forest-700">
+
+<body
+  class="bg-stone-100 text-stone-800 antialiased min-h-screen pb-20 selection:bg-forest-100 selection:text-forest-700">
 
   <!-- Top Announcement Bar -->
   <header class="bg-forest-600 text-white text-xs sm:text-sm font-medium py-2.5 px-4 text-center tracking-wide">
@@ -79,55 +87,64 @@
   <!-- Navigation / Brand Header -->
   <nav class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <span class="text-2xl">🪵</span>
+      <span onclick="handleSecretAdminTap()" class="text-2xl select-none cursor-default">🪵</span>
       <div>
         <h1 class="text-sm font-bold tracking-tight text-stone-900 leading-tight">Boys' Backyard Playset</h1>
         <p class="text-[11px] text-stone-500">Huberty Family</p>
       </div>
     </div>
-    <button onclick="openAdminModal()" class="text-stone-500 hover:text-stone-800 py-1.5 px-2.5 rounded-xl border border-stone-200/80 bg-white hover:bg-stone-50 text-xs flex items-center gap-1.5 transition shadow-sm" title="Admin access">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-      </svg>
-      <span class="text-xs font-semibold">Admin</span>
-    </button>
   </nav>
 
   <!-- Main Hero Card -->
   <main class="max-w-3xl mx-auto px-4 pt-2">
     <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 overflow-hidden">
-      
+
       <!-- Photo Carousel / Gallery -->
-      <div id="carouselContainer" class="relative bg-stone-900 aspect-[4/3] sm:aspect-[16/10] overflow-hidden group touch-pan-y select-none">
+      <div id="carouselContainer"
+        class="relative bg-stone-900 aspect-[4/3] sm:aspect-[16/10] overflow-hidden group touch-pan-y select-none">
         <div id="carouselTrack" class="flex h-full transition-transform duration-500 ease-out">
           <div class="w-full h-full flex-shrink-0 relative">
-            <img src="./assets/playset-main.jpg" alt="Wooden Backyard Playset" draggable="false" class="w-full h-full object-cover">
+            <img src="./assets/playset-main.jpg" alt="Wooden Backyard Playset" draggable="false"
+              class="w-full h-full object-cover">
           </div>
           <div class="w-full h-full flex-shrink-0 relative">
-            <img src="./assets/playset-side.jpg" alt="Playset Swings and Slide" draggable="false" class="w-full h-full object-cover">
+            <img src="./assets/playset-side.jpg" alt="Playset Swings and Slide" draggable="false"
+              class="w-full h-full object-cover">
           </div>
           <div class="w-full h-full flex-shrink-0 relative">
-            <img src="./assets/playset-kids.jpg" alt="Climbing and Lookout Tower" draggable="false" class="w-full h-full object-cover">
+            <img src="./assets/playset-kids.jpg" alt="Climbing and Lookout Tower" draggable="false"
+              class="w-full h-full object-cover">
           </div>
           <div class="w-full h-full flex-shrink-0 relative">
-            <img src="./assets/playset-measurements.jpg" alt="Playset Dimensions & Specs" draggable="false" class="w-full h-full object-contain bg-white">
+            <img src="./assets/playset-measurements.jpg" alt="Playset Dimensions & Specs" draggable="false"
+              class="w-full h-full object-contain bg-white">
           </div>
         </div>
 
         <!-- Carousel Indicators -->
         <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
-          <button onclick="setSlide(0)" class="carousel-dot w-2 h-2 rounded-full bg-white transition-all duration-300"></button>
-          <button onclick="setSlide(1)" class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
-          <button onclick="setSlide(2)" class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
-          <button onclick="setSlide(3)" class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+          <button onclick="setSlide(0)"
+            class="carousel-dot w-2 h-2 rounded-full bg-white transition-all duration-300"></button>
+          <button onclick="setSlide(1)"
+            class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+          <button onclick="setSlide(2)"
+            class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+          <button onclick="setSlide(3)"
+            class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
         </div>
 
         <!-- Carousel Nav Buttons -->
-        <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        <button onclick="prevSlide()"
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+          </svg>
         </button>
-        <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        <button onclick="nextSlide()"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+          </svg>
         </button>
       </div>
 
@@ -139,32 +156,32 @@
 
         <div class="mt-4 text-stone-600 leading-relaxed text-sm sm:text-base space-y-3">
           <p>
-            Mom and Dad are getting this playset for the boys to turn our backyard into their favorite playground! 
-          </p>
-          <p>
-            Several family members have asked how they can contribute toward it as a gift. If you’d like to chip in, any amount is appreciated.
+            Mom and Dad are getting this playset for the boys! This page is to make it easier for anyone who wants to
+            help to be able to do so.
           </p>
         </div>
 
         <!-- Family & Boys Photos -->
         <div class="mt-5 grid grid-cols-2 gap-3">
           <div class="overflow-hidden rounded-2xl border border-stone-200/70 shadow-sm bg-stone-100 aspect-[4/3]">
-            <img src="./assets/boys-hug.jpg" alt="The boys hugging" loading="lazy" class="w-full h-full object-cover">
+            <img src="./assets/family.jpg" alt="Matt, Nikki, and the boys" loading="lazy"
+              class="w-full h-full object-cover object-top">
           </div>
           <div class="overflow-hidden rounded-2xl border border-stone-200/70 shadow-sm bg-stone-100 aspect-[4/3]">
-            <img src="./assets/family.jpg" alt="Matt, Nikki, and the boys" loading="lazy" class="w-full h-full object-cover object-top">
+            <img src="./assets/boys-hug.jpg" alt="The boys hugging" loading="lazy" class="w-full h-full object-cover">
           </div>
         </div>
 
-        <!-- Big CTA Button -->
-        <div class="mt-8 pt-6 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Big CTA Button (Desktop/tablet only; mobile uses sticky bottom CTA) -->
+        <div class="mt-8 pt-6 border-t border-stone-100 hidden sm:flex flex-row items-center justify-between gap-4">
           <div>
             <div id="statFamilyCount" class="text-sm font-semibold text-stone-900">Join the family gift</div>
             <div class="text-xs text-stone-500">Venmo, Cash App, or PayPal</div>
           </div>
-          <button onclick="openContributeModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-forest-600 hover:bg-forest-500 text-white font-bold text-sm shadow-md shadow-forest-600/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <button onclick="openContributeModal()"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-forest-600 hover:bg-forest-500 text-white font-bold text-sm shadow-md shadow-forest-600/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
             <span>🎁</span>
-            <span>Contribute to Playset</span>
+            <span>Contribute</span>
           </button>
         </div>
 
@@ -180,7 +197,8 @@
           </h3>
           <p id="supporterSummaryText" class="text-xs text-stone-500">Contributions from family</p>
         </div>
-        <span id="supporterBadgeCount" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-stone-700 shadow-sm">
+        <span id="supporterBadgeCount"
+          class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-stone-700 shadow-sm">
           0 Contributors
         </span>
       </div>
@@ -191,13 +209,15 @@
       </div>
 
       <!-- Empty state placeholder -->
-      <div id="emptySupporterState" class="hidden text-center py-12 px-4 rounded-3xl bg-white border border-dashed border-stone-200">
+      <div id="emptySupporterState"
+        class="hidden text-center py-12 px-4 rounded-3xl bg-white border border-dashed border-stone-200">
         <span class="text-3xl">🌿</span>
         <h4 class="mt-2 text-sm font-semibold text-stone-800">Be the first to chip in!</h4>
         <p class="text-xs text-stone-500 mt-1 max-w-sm mx-auto">
           Contributions from family members will show up here as they chip in.
         </p>
-        <button onclick="openContributeModal()" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-600 text-white text-xs font-semibold hover:bg-forest-500 transition">
+        <button onclick="openContributeModal()"
+          class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-600 text-white text-xs font-semibold hover:bg-forest-500 transition">
           Chip in now
         </button>
       </div>
@@ -206,54 +226,57 @@
   </main>
 
   <!-- Sticky Bottom Mobile CTA -->
-  <div class="fixed bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-stone-200 sm:hidden z-20 shadow-lg">
-    <button onclick="openContributeModal()" class="w-full py-3.5 rounded-2xl bg-forest-600 hover:bg-forest-500 text-white font-bold text-sm shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+  <div
+    class="fixed bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-stone-200 sm:hidden z-20 shadow-lg">
+    <button onclick="openContributeModal()"
+      class="w-full py-3.5 rounded-2xl bg-forest-600 hover:bg-forest-500 text-white font-bold text-sm shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
       <span>🎁</span>
-      <span>Contribute to Playset</span>
+      <span>Contribute</span>
     </button>
   </div>
 
   <!-- Contribution Modal -->
-  <div id="contributeModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
-    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
-      
+  <div id="contributeModal"
+    class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
+    <div
+      class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+
       <div class="flex items-center justify-between pb-3 border-b border-stone-100">
         <div>
           <h3 class="text-lg font-bold text-stone-900">Contribute to the Playset</h3>
           <p class="text-xs text-stone-500">Enter your name and select an amount</p>
         </div>
-        <button onclick="closeContributeModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-400 hover:text-stone-700 flex items-center justify-center transition">
+        <button onclick="closeContributeModal()"
+          class="w-8 h-8 rounded-full bg-stone-100 text-stone-400 hover:text-stone-700 flex items-center justify-center transition">
           ✕
         </button>
       </div>
 
+      <div
+        class="mt-4 flex items-center gap-2 rounded-xl bg-forest-50 border border-forest-100 px-3.5 py-2.5 text-xs text-forest-700 font-medium">
+        <span>🔒</span>
+        <span><strong>Gift $ amounts are kept private</strong> and are not shown on the page.</span>
+      </div>
+
       <!-- Form -->
-      <form id="contributeForm" onsubmit="handleContributionSubmit(event)" class="mt-5 space-y-5">
-        
+      <form id="contributeForm" onsubmit="handleContributionSubmit(event)" class="mt-4 space-y-5">
+
         <!-- Name Input -->
         <div>
           <label for="contributorName" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
             Your Name <span class="text-red-500">*</span>
           </label>
-          <input 
-            type="text" 
-            id="contributorName" 
-            required 
-            maxlength="60"
-            placeholder="e.g. Grandma Sue, Uncle Dave" 
+          <input type="text" id="contributorName" required maxlength="60" placeholder="e.g. Grandma Sue, Uncle Dave"
             class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-medium transition"
-            oninput="updateContributionFormState()"
-          >
+            oninput="updateContributionFormState()">
           <label class="mt-2.5 flex items-start gap-2.5 cursor-pointer select-none group">
-            <input 
-              type="checkbox" 
-              id="contributorAnonymous" 
-              onchange="toggleAnonymousName()" 
-              class="mt-0.5 w-4 h-4 rounded border-stone-300 text-forest-600 focus:ring-forest-500 cursor-pointer"
-            >
+            <input type="checkbox" id="contributorAnonymous" onchange="toggleAnonymousName()"
+              class="mt-0.5 w-4 h-4 rounded border-stone-300 text-forest-600 focus:ring-forest-500 cursor-pointer">
             <span class="text-xs text-stone-600 leading-snug">
-              <span class="font-semibold text-stone-800 group-hover:text-stone-900">Keep my name anonymous</span> on the public Supporter Wall
-              <span class="block text-[11px] text-stone-400">Matt &amp; Nikki will still see your name on the payment app.</span>
+              <span class="font-semibold text-stone-800 group-hover:text-stone-900">Keep my name anonymous</span> on the
+              public Supporter Wall
+              <span class="block text-[11px] text-stone-400">Matt &amp; Nikki will still see your name on the payment
+                app.</span>
             </span>
           </label>
         </div>
@@ -264,26 +287,26 @@
             Amount <span class="text-red-500">*</span>
           </label>
           <div class="grid grid-cols-4 gap-2 mb-2.5">
-            <button type="button" onclick="selectAmount(25)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="25">$25</button>
-            <button type="button" onclick="selectAmount(50)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="50">$50</button>
-            <button type="button" onclick="selectAmount(100)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="100">$100</button>
-            <button type="button" onclick="selectAmount(250)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="250">$250</button>
+            <button type="button" onclick="selectAmount(25)"
+              class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition"
+              data-amt="25">$25</button>
+            <button type="button" onclick="selectAmount(50)"
+              class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition"
+              data-amt="50">$50</button>
+            <button type="button" onclick="selectAmount(100)"
+              class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition"
+              data-amt="100">$100</button>
+            <button type="button" onclick="selectAmount(250)"
+              class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition"
+              data-amt="250">$250</button>
           </div>
-          
+
           <div class="relative">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-bold">$</span>
-            <input 
-              type="number" 
-              id="customAmount" 
-              min="1" 
-              max="10000"
-              step="any"
-              placeholder="Or enter other amount" 
+            <input type="number" id="customAmount" min="1" max="10000" step="any" placeholder="Or enter other amount"
               class="w-full pl-8 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-semibold transition"
-              oninput="clearPillSelection(); updateContributionFormState()"
-            >
+              oninput="clearPillSelection(); updateContributionFormState()">
           </div>
-          <p class="text-[11px] text-stone-400 mt-1.5">Gift amounts are kept private and are not shown on the page.</p>
         </div>
 
         <!-- Payment Method Options (Venmo & Cash App front and center, PayPal subtle) -->
@@ -294,16 +317,11 @@
           <p id="contributeValidationHint" class="text-[11px] text-stone-500 mb-2">
             Enter your name and choose an amount ($1–$10,000) to continue.
           </p>
-          
+
           <div class="space-y-2.5">
             <!-- Venmo Button -->
-            <button 
-              type="button" 
-              data-payment-btn
-              disabled
-              onclick="proceedToPayment('venmo')" 
-              class="w-full p-3.5 rounded-2xl bg-[#008CFF] hover:bg-[#007be5] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
-            >
+            <button type="button" data-payment-btn disabled onclick="proceedToPayment('venmo')"
+              class="w-full p-3.5 rounded-2xl bg-[#008CFF] hover:bg-[#007be5] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
               <div class="flex items-center gap-2.5">
                 <span class="text-lg font-black tracking-tighter">v</span>
                 <span class="text-sm">Pay with Venmo</span>
@@ -312,13 +330,8 @@
             </button>
 
             <!-- Cash App Button -->
-            <button 
-              type="button" 
-              data-payment-btn
-              disabled
-              onclick="proceedToPayment('cashapp')" 
-              class="w-full p-3.5 rounded-2xl bg-[#00D632] hover:bg-[#00be2c] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
-            >
+            <button type="button" data-payment-btn disabled onclick="proceedToPayment('cashapp')"
+              class="w-full p-3.5 rounded-2xl bg-[#00D632] hover:bg-[#00be2c] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
               <div class="flex items-center gap-2.5">
                 <span class="text-base font-black">$</span>
                 <span class="text-sm">Pay with Cash App</span>
@@ -327,15 +340,11 @@
             </button>
 
             <!-- PayPal (Subtle Secondary) -->
-            <button 
-              type="button" 
-              data-payment-btn
-              disabled
-              onclick="proceedToPayment('paypal')" 
-              class="w-full p-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium flex items-center justify-between transition mt-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
-            >
+            <button type="button" data-payment-btn disabled onclick="proceedToPayment('paypal')"
+              class="w-full p-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium flex items-center justify-between transition mt-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
               <div class="flex items-center gap-2 text-xs">
-                <span class="w-4 h-4 rounded-full bg-[#003087] text-white font-black text-[10px] flex items-center justify-center">P</span>
+                <span
+                  class="w-4 h-4 rounded-full bg-[#003087] text-white font-black text-[10px] flex items-center justify-center">P</span>
                 <span>Pay with PayPal</span>
               </div>
               <span class="text-[11px] text-stone-500 font-normal">$0 w/ bank · ~2.9% w/ card</span>
@@ -348,9 +357,11 @@
   </div>
 
   <!-- QR Code / Desktop Modal -->
-  <div id="desktopPaymentModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div id="desktopPaymentModal"
+    class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
-      <div id="paymentHeaderIcon" class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-white text-xl font-bold mb-3">
+      <div id="paymentHeaderIcon"
+        class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-white text-xl font-bold mb-3">
         <!-- icon set dynamically -->
       </div>
       <h3 id="paymentTitle" class="text-lg font-bold text-stone-900">Complete Payment</h3>
@@ -365,10 +376,12 @@
       </div>
 
       <div class="mt-4 space-y-2">
-        <a id="paymentDirectLink" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-forest-600 text-white font-semibold text-xs block hover:bg-forest-500 transition">
+        <a id="paymentDirectLink" href="#" target="_blank"
+          class="w-full py-2.5 px-4 rounded-xl bg-forest-600 text-white font-semibold text-xs block hover:bg-forest-500 transition">
           Open in New Tab ↗
         </a>
-        <button onclick="closePaymentModal()" class="w-full py-2.5 px-4 rounded-xl bg-stone-100 text-stone-600 font-semibold text-xs hover:bg-stone-200 transition">
+        <button onclick="closePaymentModal()"
+          class="w-full py-2.5 px-4 rounded-xl bg-stone-100 text-stone-600 font-semibold text-xs hover:bg-stone-200 transition">
           I've Sent Payment
         </button>
       </div>
@@ -376,39 +389,47 @@
   </div>
 
   <!-- Thank You Confirmation Toast/Modal -->
-  <div id="thankYouModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div id="thankYouModal"
+    class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
-      <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
+      <div
+        class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
         🎉
       </div>
       <h3 class="text-lg font-bold text-stone-900">Thank You!</h3>
       <p id="thankYouMessage" class="text-xs text-stone-600 mt-2 leading-relaxed">
         Your contribution has been added to the Supporter Wall as pending while payment is being confirmed.
       </p>
-      <button onclick="closeThankYouModal()" class="mt-5 w-full py-2.5 rounded-xl bg-forest-600 hover:bg-forest-500 text-white font-semibold text-xs transition">
+      <button onclick="closeThankYouModal()"
+        class="mt-5 w-full py-2.5 rounded-xl bg-forest-600 hover:bg-forest-500 text-white font-semibold text-xs transition">
         Back to Playset
       </button>
     </div>
   </div>
 
   <!-- Pending Info Modal -->
-  <div id="pendingInfoModal" onclick="if(event.target===this)closePendingInfoModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div id="pendingInfoModal" onclick="if(event.target===this)closePendingInfoModal()"
+    class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
-      <div class="w-12 h-12 bg-sky-50 text-sky-600 border border-sky-200 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
+      <div
+        class="w-12 h-12 bg-sky-50 text-sky-600 border border-sky-200 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
         ⏳
       </div>
       <h3 class="text-base font-bold text-stone-900">Pending Verification</h3>
       <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-        This contribution will be marked as <span class="font-semibold text-emerald-700">Verified</span> once Matt and Nikki acknowledge that they have received the gift.
+        This contribution will be marked as <span class="font-semibold text-emerald-700">Verified</span> once Matt and
+        Nikki acknowledge that they have received the gift.
       </p>
-      <button onclick="closePendingInfoModal()" class="mt-5 w-full py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-semibold text-xs transition">
+      <button onclick="closePendingInfoModal()"
+        class="mt-5 w-full py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-semibold text-xs transition">
         Got It
       </button>
     </div>
   </div>
 
   <!-- Admin Passcode Modal -->
-  <div id="adminModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div id="adminModal"
+    class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-stone-100">
         <h3 class="text-base font-bold text-stone-900">Admin Controls</h3>
@@ -418,10 +439,14 @@
       <div id="adminAuthSection" class="mt-4">
         <p class="text-xs text-stone-500 mb-3">Enter passcode to verify contributions or add offline gifts:</p>
         <div class="flex gap-2">
-          <input type="password" id="adminPasscode" placeholder="Enter passcode" oninput="clearAdminAuthError()" onkeydown="if(event.key==='Enter')verifyAdminPasscode()" class="flex-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-forest-500">
-          <button onclick="verifyAdminPasscode()" class="px-4 py-2 bg-stone-800 text-white rounded-xl text-xs font-semibold hover:bg-stone-700">Unlock</button>
+          <input type="password" id="adminPasscode" placeholder="Enter passcode" oninput="clearAdminAuthError()"
+            onkeydown="if(event.key==='Enter')verifyAdminPasscode()"
+            class="flex-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-forest-500">
+          <button onclick="verifyAdminPasscode()"
+            class="px-4 py-2 bg-stone-800 text-white rounded-xl text-xs font-semibold hover:bg-stone-700">Unlock</button>
         </div>
-        <p id="adminAuthError" class="hidden text-xs text-red-600 font-medium mt-2">Incorrect passcode. Please try again.</p>
+        <p id="adminAuthError" class="hidden text-xs text-red-600 font-medium mt-2">Incorrect passcode. Please try
+          again.</p>
       </div>
 
       <div id="adminPanelSection" class="hidden mt-4 space-y-4">
@@ -441,10 +466,13 @@
         <div class="p-3 bg-stone-50 rounded-xl border text-xs space-y-2">
           <span class="font-bold text-stone-800 block">Add Manual Contribution (Cash/Check):</span>
           <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="manualName" placeholder="Name" oninput="updateManualFormState()" class="px-2.5 py-1.5 border rounded-lg text-xs">
-            <input type="number" id="manualAmount" min="1" max="10000" step="any" placeholder="Amount ($)" oninput="updateManualFormState()" class="px-2.5 py-1.5 border rounded-lg text-xs">
+            <input type="text" id="manualName" placeholder="Name" oninput="updateManualFormState()"
+              class="px-2.5 py-1.5 border rounded-lg text-xs">
+            <input type="number" id="manualAmount" min="1" max="10000" step="any" placeholder="Amount ($)"
+              oninput="updateManualFormState()" class="px-2.5 py-1.5 border rounded-lg text-xs">
           </div>
-          <button id="manualAddBtn" disabled onclick="addManualContribution()" class="w-full py-1.5 bg-forest-600 text-white rounded-lg text-xs font-semibold hover:bg-forest-500 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          <button id="manualAddBtn" disabled onclick="addManualContribution()"
+            class="w-full py-1.5 bg-forest-600 text-white rounded-lg text-xs font-semibold hover:bg-forest-500 disabled:opacity-40 disabled:cursor-not-allowed transition">
             + Add to Wall
           </button>
         </div>
@@ -464,14 +492,18 @@
         <div class="p-3 bg-stone-50 rounded-xl border text-xs space-y-2 border-stone-200">
           <div class="flex items-center justify-between">
             <span class="font-bold text-stone-800">Cloud Sync (Upstash Redis):</span>
-            <span id="cloudStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">Local Only</span>
+            <span id="cloudStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">Local
+              Only</span>
           </div>
           <p class="text-[11px] text-stone-500 leading-tight">
             Sync across all devices via Upstash Redis REST. Paste your REST URL &amp; Token below:
           </p>
-          <input type="text" id="adminUpstashUrl" placeholder="https://xxx.upstash.io" oninput="updateCloudFormState()" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
-          <input type="password" id="adminUpstashToken" placeholder="UPSTASH_REDIS_REST_TOKEN" oninput="updateCloudFormState()" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
-          <button id="saveCloudBtn" disabled onclick="saveCloudSettings()" class="w-full py-1.5 bg-stone-800 text-white rounded-lg text-xs font-semibold hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          <input type="text" id="adminUpstashUrl" placeholder="https://xxx.upstash.io" oninput="updateCloudFormState()"
+            class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+          <input type="password" id="adminUpstashToken" placeholder="UPSTASH_REDIS_REST_TOKEN"
+            oninput="updateCloudFormState()" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+          <button id="saveCloudBtn" disabled onclick="saveCloudSettings()"
+            class="w-full py-1.5 bg-stone-800 text-white rounded-lg text-xs font-semibold hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
             Connect &amp; Sync Cloud
           </button>
           <p id="adminCloudFeedback" class="hidden text-[11px] font-medium"></p>
@@ -582,7 +614,7 @@
 
     // --- Carousel Functions ---
     function setSlide(index) {
-      currentSlide = (index + totalSlides) % totalSlides;
+      currentSlide = Math.max(0, Math.min(totalSlides - 1, index));
       document.getElementById('carouselTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
       document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
         if (idx === currentSlide) {
@@ -631,7 +663,9 @@
         }
 
         if (isHorizontal) {
-          deltaX = dx;
+          const atStart = currentSlide === 0 && dx > 0;
+          const atEnd = currentSlide === totalSlides - 1 && dx < 0;
+          deltaX = (atStart || atEnd) ? 0 : dx;
           track.style.transform = `translateX(calc(-${currentSlide * 100}% + ${deltaX}px))`;
         }
       }, { passive: true });
@@ -703,7 +737,7 @@
 
       emptyState.classList.add('hidden');
       badgeCount.textContent = `${contributions.length} Contributor${contributions.length === 1 ? '' : 's'}`;
-      
+
       summaryText.textContent = `Thank you for helping make this happen`;
       statFamilyCount.textContent = `${contributions.length} family member${contributions.length === 1 ? '' : 's'} contributing so far`;
 
@@ -991,7 +1025,7 @@
 
     function showThankYou(name, amount, method) {
       const modal = document.getElementById('thankYouModal');
-      document.getElementById('thankYouMessage').textContent = 
+      document.getElementById('thankYouMessage').textContent =
         `Thank you${name ? ' ' + name : ''}! Your contribution has been added to the Supporter Wall as pending while payment is being confirmed.`;
       modal.classList.remove('hidden');
     }
@@ -1009,6 +1043,19 @@
     }
 
     // --- Admin Controls ---
+    let adminTapCount = 0;
+    let adminTapTimer = null;
+    function handleSecretAdminTap() {
+      adminTapCount++;
+      clearTimeout(adminTapTimer);
+      if (adminTapCount >= 5) {
+        adminTapCount = 0;
+        openAdminModal();
+        return;
+      }
+      adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 2000);
+    }
+
     function openAdminModal() {
       document.getElementById('adminModal').classList.remove('hidden');
     }
@@ -1226,7 +1273,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `playset-contributions-${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `playset-contributions-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     }
 
@@ -1258,4 +1305,5 @@
     });
   </script>
 </body>
+
 </html>
