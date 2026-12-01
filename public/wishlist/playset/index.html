@@ -697,18 +697,51 @@
       summaryText.textContent = `Thank you for helping make this happen`;
       statFamilyCount.textContent = `${contributions.length} family member${contributions.length === 1 ? '' : 's'} contributing so far`;
 
-      feed.innerHTML = contributions.map(item => {
+      const SUPPORTER_BADGES = [
+        '🛝 Sponsored a slide run',
+        '🔩 Funded 47 wood screws',
+        '💨 Added extra swing momentum',
+        '🏖️ Filled the sandbox',
+        '🔋 Funded afternoon nap energy',
+        '🪵 Delivered the good pine',
+        '🎁 Chipped in',
+        '🪵 Bought a plank',
+        '🪜 Secured the ladder',
+        '🏴‍☠️ Equipped the lookout tower',
+        '🪨 Donated 3 climbing rocks',
+        '🪢 Tied the rope knot',
+        '🔭 Upgraded the telescope',
+        '🏴‍☠️ Raised the pirate flag',
+        '🦺 Supplied the safety handle',
+        '🤸 Invested in backyard chaos',
+        '🧦 Sponsored muddy socks',
+        '🩹 Pre-paid for a scraped knee',
+        '☀️ Bought 2 hours of outdoor peace',
+        '🧃 Powered by juice boxes',
+        '🏃 Backed the "watch this!" fund',
+        '📣 Sponsored a "push me higher!"',
+        '🐜 Evicted 12 backyard ants',
+        '🪑 Paid for a parent sitting break',
+        '🍕 Bribed the assembly crew',
+        '🔧 Prevented one leftover bolt',
+        '📐 Verified the playset is mostly level',
+        '🌳 Joined the backyard crew'
+      ];
+
+      feed.innerHTML = contributions.map((item, idx) => {
         const isAnon = item.name === 'Anonymous';
         const initials = isAnon ? 'A' : getInitials(item.name);
         const isApproved = item.status === 'approved';
+        const chronoIdx = contributions.length - 1 - idx;
+        const badgeLabel = SUPPORTER_BADGES[chronoIdx % SUPPORTER_BADGES.length];
         return `
-          <div class="flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-white border border-stone-200/70 shadow-sm transition hover:border-stone-300">
-            <div class="flex items-center gap-3">
+          <div class="flex items-center justify-between gap-2 p-3.5 sm:p-4 rounded-2xl bg-white border border-stone-200/70 shadow-sm transition hover:border-stone-300">
+            <div class="flex items-center gap-3 min-w-0">
               <div class="w-10 h-10 rounded-full bg-forest-50 border border-forest-100 text-forest-600 font-bold text-xs flex items-center justify-center flex-shrink-0">
                 ${initials}
               </div>
-              <div>
-                <div class="flex items-center gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
                   <h4 class="text-sm font-bold text-stone-900 leading-snug">${escapeHTML(item.name)}</h4>
                   ${isApproved ? `
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -726,8 +759,8 @@
                 </div>
               </div>
             </div>
-            <div class="text-right">
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-50 text-stone-600 border border-stone-200/80">🎁 Chipped in</span>
+            <div class="text-right flex-shrink-0">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-stone-50 text-stone-600 border border-stone-200/80">${badgeLabel}</span>
             </div>
           </div>
         `;
