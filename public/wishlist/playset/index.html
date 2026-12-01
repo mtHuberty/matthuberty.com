@@ -242,6 +242,7 @@
             maxlength="60"
             placeholder="e.g. Grandma Sue, Uncle Dave" 
             class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-medium transition"
+            oninput="updateContributionFormState()"
           >
         </div>
 
@@ -267,23 +268,28 @@
               step="any"
               placeholder="Or enter other amount" 
               class="w-full pl-8 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-semibold transition"
-              oninput="clearPillSelection()"
+              oninput="clearPillSelection(); updateContributionFormState()"
             >
           </div>
         </div>
 
         <!-- Payment Method Options (Venmo & Cash App front and center, PayPal subtle) -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
             Select Payment Method
           </label>
+          <p id="contributeValidationHint" class="text-[11px] text-stone-500 mb-2">
+            Enter your name and choose an amount ($1–$10,000) to continue.
+          </p>
           
           <div class="space-y-2.5">
             <!-- Venmo Button -->
             <button 
               type="button" 
+              data-payment-btn
+              disabled
               onclick="proceedToPayment('venmo')" 
-              class="w-full p-3.5 rounded-2xl bg-[#008CFF] hover:bg-[#007be5] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+              class="w-full p-3.5 rounded-2xl bg-[#008CFF] hover:bg-[#007be5] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
             >
               <div class="flex items-center gap-2.5">
                 <span class="text-lg font-black tracking-tighter">v</span>
@@ -295,8 +301,10 @@
             <!-- Cash App Button -->
             <button 
               type="button" 
+              data-payment-btn
+              disabled
               onclick="proceedToPayment('cashapp')" 
-              class="w-full p-3.5 rounded-2xl bg-[#00D632] hover:bg-[#00be2c] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+              class="w-full p-3.5 rounded-2xl bg-[#00D632] hover:bg-[#00be2c] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
             >
               <div class="flex items-center gap-2.5">
                 <span class="text-base font-black">$</span>
@@ -308,8 +316,10 @@
             <!-- PayPal (Subtle Secondary) -->
             <button 
               type="button" 
+              data-payment-btn
+              disabled
               onclick="proceedToPayment('paypal')" 
-              class="w-full p-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium flex items-center justify-between transition mt-1"
+              class="w-full p-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium flex items-center justify-between transition mt-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
             >
               <div class="flex items-center gap-2 text-xs">
                 <span class="w-4 h-4 rounded-full bg-[#003087] text-white font-black text-[10px] flex items-center justify-center">P</span>
@@ -379,9 +389,10 @@
       <div id="adminAuthSection" class="mt-4">
         <p class="text-xs text-stone-500 mb-3">Enter passcode to verify contributions or add offline gifts:</p>
         <div class="flex gap-2">
-          <input type="password" id="adminPasscode" placeholder="Enter passcode" onkeydown="if(event.key==='Enter')verifyAdminPasscode()" class="flex-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-forest-500">
+          <input type="password" id="adminPasscode" placeholder="Enter passcode" oninput="clearAdminAuthError()" onkeydown="if(event.key==='Enter')verifyAdminPasscode()" class="flex-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-forest-500">
           <button onclick="verifyAdminPasscode()" class="px-4 py-2 bg-stone-800 text-white rounded-xl text-xs font-semibold hover:bg-stone-700">Unlock</button>
         </div>
+        <p id="adminAuthError" class="hidden text-xs text-red-600 font-medium mt-2">Incorrect passcode. Please try again.</p>
       </div>
 
       <div id="adminPanelSection" class="hidden mt-4 space-y-4">
@@ -401,10 +412,10 @@
         <div class="p-3 bg-stone-50 rounded-xl border text-xs space-y-2">
           <span class="font-bold text-stone-800 block">Add Manual Contribution (Cash/Check):</span>
           <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="manualName" placeholder="Name" class="px-2.5 py-1.5 border rounded-lg text-xs">
-            <input type="number" id="manualAmount" placeholder="Amount ($)" class="px-2.5 py-1.5 border rounded-lg text-xs">
+            <input type="text" id="manualName" placeholder="Name" oninput="updateManualFormState()" class="px-2.5 py-1.5 border rounded-lg text-xs">
+            <input type="number" id="manualAmount" min="1" max="10000" step="any" placeholder="Amount ($)" oninput="updateManualFormState()" class="px-2.5 py-1.5 border rounded-lg text-xs">
           </div>
-          <button onclick="addManualContribution()" class="w-full py-1.5 bg-forest-600 text-white rounded-lg text-xs font-semibold hover:bg-forest-500">
+          <button id="manualAddBtn" disabled onclick="addManualContribution()" class="w-full py-1.5 bg-forest-600 text-white rounded-lg text-xs font-semibold hover:bg-forest-500 disabled:opacity-40 disabled:cursor-not-allowed transition">
             + Add to Wall
           </button>
         </div>
@@ -429,11 +440,12 @@
           <p class="text-[11px] text-stone-500 leading-tight">
             Sync across all devices via Upstash Redis REST. Paste your REST URL &amp; Token below:
           </p>
-          <input type="text" id="adminUpstashUrl" placeholder="https://xxx.upstash.io" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
-          <input type="password" id="adminUpstashToken" placeholder="UPSTASH_REDIS_REST_TOKEN" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
-          <button onclick="saveCloudSettings()" class="w-full py-1.5 bg-stone-800 text-white rounded-lg text-xs font-semibold hover:bg-stone-700">
+          <input type="text" id="adminUpstashUrl" placeholder="https://xxx.upstash.io" oninput="updateCloudFormState()" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+          <input type="password" id="adminUpstashToken" placeholder="UPSTASH_REDIS_REST_TOKEN" oninput="updateCloudFormState()" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+          <button id="saveCloudBtn" disabled onclick="saveCloudSettings()" class="w-full py-1.5 bg-stone-800 text-white rounded-lg text-xs font-semibold hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
             Connect &amp; Sync Cloud
           </button>
+          <p id="adminCloudFeedback" class="hidden text-[11px] font-medium"></p>
         </div>
       </div>
 
@@ -650,6 +662,7 @@
     // --- Modal Controls ---
     function openContributeModal() {
       document.getElementById('contributeModal').classList.remove('hidden');
+      updateContributionFormState();
       document.getElementById('contributorName').focus();
     }
 
@@ -666,6 +679,7 @@
         }
       });
       document.getElementById('customAmount').value = amt;
+      updateContributionFormState();
     }
 
     function clearPillSelection() {
@@ -679,6 +693,33 @@
       return isNaN(val) || val <= 0 ? 0 : val;
     }
 
+    function updateContributionFormState() {
+      const name = document.getElementById('contributorName').value.trim();
+      const rawCustom = document.getElementById('customAmount').value.trim();
+      const amount = getSelectedAmount();
+      const hint = document.getElementById('contributeValidationHint');
+      const isAmountValid = amount >= 1 && amount <= 10000;
+      const isValid = name.length > 0 && isAmountValid;
+
+      document.querySelectorAll('[data-payment-btn]').forEach(btn => {
+        btn.disabled = !isValid;
+      });
+
+      if (!hint) return;
+      if (isValid) {
+        hint.classList.add('hidden');
+      } else {
+        hint.classList.remove('hidden');
+        if (rawCustom && !isAmountValid) {
+          hint.textContent = 'Please enter an amount between $1 and $10,000.';
+          hint.className = 'text-[11px] text-amber-700 font-medium mb-2';
+        } else {
+          hint.textContent = 'Enter your name and choose an amount ($1–$10,000) to continue.';
+          hint.className = 'text-[11px] text-stone-500 mb-2';
+        }
+      }
+    }
+
     // --- Payment Flow Execution ---
     function proceedToPayment(method) {
       const nameInput = document.getElementById('contributorName');
@@ -686,13 +727,13 @@
       const amount = getSelectedAmount();
 
       if (!name) {
-        alert('Please enter your name so we know who to thank!');
+        updateContributionFormState();
         nameInput.focus();
         return;
       }
 
-      if (amount <= 0 || amount > 10000) {
-        alert('Please enter a valid contribution amount between $1 and $10,000.');
+      if (amount < 1 || amount > 10000) {
+        updateContributionFormState();
         document.getElementById('customAmount').focus();
         return;
       }
@@ -834,15 +875,22 @@
       return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
+    function clearAdminAuthError() {
+      document.getElementById('adminAuthError').classList.add('hidden');
+    }
+
     async function verifyAdminPasscode() {
       const pass = document.getElementById('adminPasscode').value.trim();
       const enteredHash = await sha256(pass);
       if (enteredHash === CONFIG.adminPasscodeHash) {
+        clearAdminAuthError();
         document.getElementById('adminAuthSection').classList.add('hidden');
         document.getElementById('adminPanelSection').classList.remove('hidden');
         renderAdminEntries();
+        updateManualFormState();
+        updateCloudFormState();
       } else {
-        alert('Incorrect passcode');
+        document.getElementById('adminAuthError').classList.remove('hidden');
       }
     }
 
@@ -946,19 +994,28 @@
       }
     }
 
-    async function addManualContribution() {
+    function updateManualFormState() {
       const name = document.getElementById('manualName').value.trim();
       const amount = parseFloat(document.getElementById('manualAmount').value);
+      const btn = document.getElementById('manualAddBtn');
+      if (btn) {
+        btn.disabled = !name || isNaN(amount) || amount <= 0 || amount > 10000;
+      }
+    }
 
-      if (!name || isNaN(amount) || amount <= 0) {
-        alert('Enter a valid name and positive amount');
+    async function addManualContribution() {
+      const name = document.getElementById('manualName').value.trim().slice(0, 60);
+      const amount = parseFloat(document.getElementById('manualAmount').value);
+
+      if (!name || isNaN(amount) || amount <= 0 || amount > 10000) {
+        updateManualFormState();
         return;
       }
 
       const newEntry = {
         id: Date.now().toString(),
         name: name,
-        amount: amount,
+        amount: Math.round(amount * 100) / 100,
         method: 'offline',
         status: 'approved',
         timestamp: Date.now()
@@ -972,13 +1029,24 @@
 
       document.getElementById('manualName').value = '';
       document.getElementById('manualAmount').value = '';
+      updateManualFormState();
+    }
+
+    function updateCloudFormState() {
+      const url = document.getElementById('adminUpstashUrl').value.trim();
+      const token = document.getElementById('adminUpstashToken').value.trim();
+      const btn = document.getElementById('saveCloudBtn');
+      if (btn) {
+        btn.disabled = !url || !token;
+      }
     }
 
     async function saveCloudSettings() {
       const url = document.getElementById('adminUpstashUrl').value.trim();
       const token = document.getElementById('adminUpstashToken').value.trim();
+      const feedback = document.getElementById('adminCloudFeedback');
       if (!url || !token) {
-        alert('Please enter both Upstash REST URL and Token.');
+        updateCloudFormState();
         return;
       }
       localStorage.setItem('huberty_upstash_url', url);
@@ -988,9 +1056,15 @@
       if (testResult === 'PONG') {
         updateCloudBadge(true);
         await loadFromCloud();
-        alert('Connected to Upstash Redis! Contributions will now sync across family devices.');
+        if (feedback) {
+          feedback.textContent = 'Connected to Upstash Redis! Contributions will sync across devices.';
+          feedback.className = 'text-[11px] font-medium text-emerald-700';
+        }
       } else {
-        alert('Could not connect to Upstash. Please check the URL and Token.');
+        if (feedback) {
+          feedback.textContent = 'Could not connect to Upstash. Check the URL and Token.';
+          feedback.className = 'text-[11px] font-medium text-red-600';
+        }
       }
     }
 
