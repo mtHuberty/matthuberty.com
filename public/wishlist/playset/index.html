@@ -368,6 +368,22 @@
     </div>
   </div>
 
+  <!-- Pending Info Modal -->
+  <div id="pendingInfoModal" onclick="if(event.target===this)closePendingInfoModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 bg-sky-50 text-sky-600 border border-sky-200 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
+        ⏳
+      </div>
+      <h3 class="text-base font-bold text-stone-900">Pending Verification</h3>
+      <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+        This contribution will be marked as <span class="font-semibold text-emerald-700">Verified</span> once Matt and Nikki acknowledge that they have received the gift.
+      </p>
+      <button onclick="closePendingInfoModal()" class="mt-5 w-full py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-semibold text-xs transition">
+        Got It
+      </button>
+    </div>
+  </div>
+
   <!-- Admin Passcode Modal -->
   <div id="adminModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
@@ -686,9 +702,9 @@
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified
                     </span>
                   ` : `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                    <button type="button" onclick="openPendingInfoModal()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 transition cursor-pointer" title="What does Pending mean?">
                       <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span> Pending
-                    </span>
+                    </button>
                   `}
                 </div>
                 <div class="flex items-center gap-2 text-[11px] text-stone-500 mt-0.5">
@@ -903,6 +919,14 @@
 
     function closeThankYouModal() {
       document.getElementById('thankYouModal').classList.add('hidden');
+    }
+
+    function openPendingInfoModal() {
+      document.getElementById('pendingInfoModal').classList.remove('hidden');
+    }
+
+    function closePendingInfoModal() {
+      document.getElementById('pendingInfoModal').classList.add('hidden');
     }
 
     // --- Admin Controls ---
