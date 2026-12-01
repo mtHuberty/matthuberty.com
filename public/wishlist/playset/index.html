@@ -699,7 +699,7 @@
 
       feed.innerHTML = contributions.map(item => {
         const isAnon = item.name === 'Anonymous';
-        const initials = isAnon ? '🎁' : getInitials(item.name);
+        const initials = isAnon ? 'A' : getInitials(item.name);
         const isApproved = item.status === 'approved';
         return `
           <div class="flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-white border border-stone-200/70 shadow-sm transition hover:border-stone-300">
@@ -775,10 +775,13 @@
       const nameInput = document.getElementById('contributorName');
       nameInput.disabled = isAnon;
       if (isAnon) {
-        nameInput.classList.add('bg-stone-100', 'text-stone-400');
-        nameInput.placeholder = 'Anonymous (hidden from public wall)';
+        nameInput.dataset.prevName = nameInput.value;
+        nameInput.value = 'Anonymous';
+        nameInput.classList.add('bg-stone-100', 'text-stone-500');
       } else {
-        nameInput.classList.remove('bg-stone-100', 'text-stone-400');
+        nameInput.value = nameInput.dataset.prevName || '';
+        delete nameInput.dataset.prevName;
+        nameInput.classList.remove('bg-stone-100', 'text-stone-500');
         nameInput.placeholder = 'e.g. Grandma Sue, Uncle Dave';
       }
       updateContributionFormState();
