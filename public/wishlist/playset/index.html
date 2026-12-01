@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Backyard Playset for the Boys | Huberty Family</title>
 
   <meta name="theme-color" content="#2d6a4f">
@@ -32,6 +32,8 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Client-side QR Code Generator (instant, zero network delay) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -73,6 +75,14 @@
     .font-serif-title {
       font-family: 'Playfair Display', serif;
     }
+    [data-payment-btn][aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: default !important;
+      transform: none !important;
+    }
+    [data-payment-btn][data-method="venmo"][aria-disabled="true"]:hover { background-color: #008CFF !important; }
+    [data-payment-btn][data-method="cashapp"][aria-disabled="true"]:hover { background-color: #00D632 !important; }
+    [data-payment-btn][data-method="paypal"][aria-disabled="true"]:hover { background-color: #f5f5f4 !important; }
   </style>
 </head>
 
@@ -89,7 +99,7 @@
     <div class="flex items-center gap-2">
       <span onclick="handleSecretAdminTap()" class="text-2xl select-none cursor-default">🪵</span>
       <div>
-        <h1 class="text-sm font-bold tracking-tight text-stone-900 leading-tight">Boys' Backyard Playset</h1>
+        <h1 class="text-sm font-bold tracking-tight text-stone-900 leading-tight">Playset for Trace and Layton</h1>
         <p class="text-[11px] text-stone-500">Huberty Family</p>
       </div>
     </div>
@@ -100,47 +110,48 @@
     <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 overflow-hidden">
 
       <!-- Photo Carousel / Gallery -->
-      <div id="carouselContainer"
-        class="relative bg-stone-900 aspect-[4/3] sm:aspect-[16/10] overflow-hidden group touch-pan-y select-none">
+      <div id="carouselContainer" style="touch-action: pan-y pinch-zoom;"
+        class="relative bg-stone-900 aspect-[4/3] sm:aspect-[16/10] overflow-hidden group select-none">
         <div id="carouselTrack" class="flex h-full transition-transform duration-500 ease-out">
           <div class="w-full h-full flex-shrink-0 relative">
             <img src="./assets/playset-main.jpg" alt="Wooden Backyard Playset" draggable="false"
-              class="w-full h-full object-cover">
+              onclick="openLightbox('carousel', 0)" class="w-full h-full object-cover cursor-zoom-in">
           </div>
           <div class="w-full h-full flex-shrink-0 relative">
             <img src="./assets/playset-side.jpg" alt="Playset Swings and Slide" draggable="false"
-              class="w-full h-full object-cover">
+              onclick="openLightbox('carousel', 1)" class="w-full h-full object-cover cursor-zoom-in">
           </div>
           <div class="w-full h-full flex-shrink-0 relative">
             <img src="./assets/playset-kids.jpg" alt="Climbing and Lookout Tower" draggable="false"
-              class="w-full h-full object-cover">
+              onclick="openLightbox('carousel', 2)" class="w-full h-full object-cover cursor-zoom-in">
           </div>
           <div class="w-full h-full flex-shrink-0 relative">
             <img src="./assets/playset-measurements.jpg" alt="Playset Dimensions & Specs" draggable="false"
-              class="w-full h-full object-contain bg-white">
+              onclick="openLightbox('carousel', 3)" class="w-full h-full object-contain bg-white cursor-zoom-in">
           </div>
         </div>
 
         <!-- Carousel Indicators -->
-        <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+        <div
+          class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-white/75 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm">
           <button onclick="setSlide(0)"
-            class="carousel-dot w-2 h-2 rounded-full bg-white transition-all duration-300"></button>
+            class="carousel-dot w-2 h-2 rounded-full bg-stone-800 transition-all duration-300"></button>
           <button onclick="setSlide(1)"
-            class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+            class="carousel-dot w-2 h-2 rounded-full bg-stone-800/35 transition-all duration-300"></button>
           <button onclick="setSlide(2)"
-            class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+            class="carousel-dot w-2 h-2 rounded-full bg-stone-800/35 transition-all duration-300"></button>
           <button onclick="setSlide(3)"
-            class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+            class="carousel-dot w-2 h-2 rounded-full bg-stone-800/35 transition-all duration-300"></button>
         </div>
 
         <!-- Carousel Nav Buttons -->
-        <button onclick="prevSlide()"
-          class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
+        <button id="carouselPrevBtn" onclick="prevSlide()"
+          class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
-        <button onclick="nextSlide()"
+        <button id="carouselNextBtn" onclick="nextSlide()"
           class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
@@ -168,8 +179,9 @@
           </p>
 
           <p>
-            We're ordering it now, but we aren't telling the boys until the Spring when we can build it and they can
-            enjoy when the weather warms up. ☀️
+            We're ordering it now, but we aren't telling the boys until sometime this Spring when we can build it and
+            they can
+            enjoy it when the weather warms up. ☀️
           </p>
 
           <p>
@@ -181,10 +193,11 @@
         <div class="mt-5 grid grid-cols-2 gap-3">
           <div class="overflow-hidden rounded-2xl border border-stone-200/70 shadow-sm bg-stone-100 aspect-[4/3]">
             <img src="./assets/family.jpg" alt="Matt, Nikki, and the boys" loading="lazy"
-              class="w-full h-full object-cover object-top">
+              onclick="openLightbox('family', 0)" class="w-full h-full object-cover object-top cursor-zoom-in">
           </div>
           <div class="overflow-hidden rounded-2xl border border-stone-200/70 shadow-sm bg-stone-100 aspect-[4/3]">
-            <img src="./assets/boys-hug.jpg" alt="The boys hugging" loading="lazy" class="w-full h-full object-cover">
+            <img src="./assets/boys-hug.jpg" alt="The boys hugging" loading="lazy" onclick="openLightbox('family', 1)"
+              class="w-full h-full object-cover cursor-zoom-in">
           </div>
         </div>
 
@@ -255,7 +268,7 @@
   <div id="contributeModal"
     class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity overscroll-contain">
     <div
-      class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto overscroll-contain">
+      class="bg-white w-full sm:max-w-[480px] rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto overscroll-contain">
 
       <div class="flex items-center justify-between pb-3 border-b border-stone-100">
         <div>
@@ -280,19 +293,20 @@
         <!-- Name Input -->
         <div>
           <label for="contributorName" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
-            Your Name <span class="text-red-500">*</span>
+            Your Name <span id="nameErrorStar" class="hidden text-red-500 font-extrabold text-sm ml-0.5">*</span>
           </label>
-          <input type="text" id="contributorName" required maxlength="60" placeholder="e.g. Grandma Sue, Uncle Dave"
-            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-medium transition"
+          <input type="text" id="contributorName" required maxlength="60" placeholder="e.g. Tata & Pop"
+            autocorrect="off" spellcheck="false" autocapitalize="words" autocomplete="name"
+            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-base sm:text-sm font-medium transition-all duration-500"
             oninput="updateContributionFormState()">
         </div>
 
         <!-- Quick Amount Pills -->
-        <div>
+        <div id="amountSection" class="rounded-2xl p-1.5 -m-1.5 transition-shadow duration-1000">
           <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
-            Amount <span class="text-red-500">*</span>
+            Amount <span id="amountErrorStar" class="hidden text-red-500 font-extrabold text-sm ml-0.5">*</span>
           </label>
-          <div class="grid grid-cols-4 gap-2 mb-2.5">
+          <div class="grid grid-cols-3 gap-2 mb-2.5">
             <button type="button" onclick="selectAmount(25)"
               class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition"
               data-amt="25">$25</button>
@@ -302,32 +316,27 @@
             <button type="button" onclick="selectAmount(100)"
               class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition"
               data-amt="100">$100</button>
-            <button type="button" onclick="selectAmount(250)"
-              class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition"
-              data-amt="250">$250</button>
           </div>
 
           <div class="relative">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-bold">$</span>
             <input type="number" id="customAmount" min="1" max="10000" step="any" placeholder="Or enter other amount"
-              class="w-full pl-8 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-semibold transition"
+              class="w-full pl-8 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-base sm:text-sm font-semibold transition"
               oninput="clearPillSelection(); updateContributionFormState()">
           </div>
         </div>
 
         <!-- Payment Method Options (Venmo & Cash App front and center, PayPal subtle) -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
             Select Payment Method
           </label>
-          <p id="contributeValidationHint" class="text-[11px] text-stone-500 mb-2">
-            Enter your name and choose an amount ($1–$10,000) to continue.
-          </p>
+          <p id="contributeValidationHint" class="hidden text-[11px] text-red-600 font-medium mb-2"></p>
 
           <div class="space-y-2.5">
             <!-- Venmo Button -->
-            <button type="button" data-payment-btn disabled onclick="proceedToPayment('venmo')"
-              class="w-full p-3.5 rounded-2xl bg-[#008CFF] hover:bg-[#007be5] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
+            <button type="button" data-payment-btn data-method="venmo" aria-disabled="true" onclick="proceedToPayment('venmo')"
+              class="w-full p-3.5 rounded-2xl bg-[#008CFF] hover:bg-[#007be5] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition">
               <div class="flex items-center gap-2.5">
                 <span class="text-lg font-black tracking-tighter">v</span>
                 <span class="text-sm">Pay with Venmo</span>
@@ -336,8 +345,8 @@
             </button>
 
             <!-- Cash App Button -->
-            <button type="button" data-payment-btn disabled onclick="proceedToPayment('cashapp')"
-              class="w-full p-3.5 rounded-2xl bg-[#00D632] hover:bg-[#00be2c] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
+            <button type="button" data-payment-btn data-method="cashapp" aria-disabled="true" onclick="proceedToPayment('cashapp')"
+              class="w-full p-3.5 rounded-2xl bg-[#00D632] hover:bg-[#00be2c] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition">
               <div class="flex items-center gap-2.5">
                 <span class="text-base font-black">$</span>
                 <span class="text-sm">Pay with Cash App</span>
@@ -346,8 +355,8 @@
             </button>
 
             <!-- PayPal (Subtle Secondary) -->
-            <button type="button" data-payment-btn disabled onclick="proceedToPayment('paypal')"
-              class="w-full p-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium flex items-center justify-between transition mt-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
+            <button type="button" data-payment-btn data-method="paypal" aria-disabled="true" onclick="proceedToPayment('paypal')"
+              class="w-full p-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium flex items-center justify-between transition mt-1">
               <div class="flex items-center gap-2 text-xs">
                 <span
                   class="w-4 h-4 rounded-full bg-[#003087] text-white font-black text-[10px] flex items-center justify-center">P</span>
@@ -430,6 +439,36 @@
         class="mt-5 w-full py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-semibold text-xs transition">
         Got It
       </button>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageLightboxModal" onclick="if(event.target===this)closeLightbox()" style="background-color: #00000099;"
+    class="fixed inset-0 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <button onclick="closeLightbox()"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition"
+      aria-label="Close image">✕</button>
+    <div class="relative inline-flex items-center justify-center max-w-full max-h-[90vh]">
+      <button id="lightboxPrevBtn" onclick="stepLightbox(-1)"
+        class="hidden absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition z-10"
+        aria-label="Previous image">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt=""
+        style="box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15);"
+        class="max-w-full max-h-[90vh] rounded-2xl object-contain">
+      <button id="lightboxNextBtn" onclick="stepLightbox(1)"
+        class="hidden absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition z-10"
+        aria-label="Next image">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <div id="lightboxDots"
+        class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-white/75 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm">
+      </div>
     </div>
   </div>
 
@@ -624,13 +663,17 @@
       document.getElementById('carouselTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
       document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
         if (idx === currentSlide) {
-          dot.classList.remove('bg-white/50');
-          dot.classList.add('bg-white');
+          dot.classList.remove('bg-stone-800/35');
+          dot.classList.add('bg-stone-800');
         } else {
-          dot.classList.remove('bg-white');
-          dot.classList.add('bg-white/50');
+          dot.classList.remove('bg-stone-800');
+          dot.classList.add('bg-stone-800/35');
         }
       });
+      const prevBtn = document.getElementById('carouselPrevBtn');
+      const nextBtn = document.getElementById('carouselNextBtn');
+      if (prevBtn) prevBtn.classList.toggle('hidden', currentSlide === 0);
+      if (nextBtn) nextBtn.classList.toggle('hidden', currentSlide === totalSlides - 1);
     }
 
     function nextSlide() { setSlide(currentSlide + 1); }
@@ -648,7 +691,10 @@
       let isHorizontal = null;
 
       container.addEventListener('touchstart', (e) => {
-        if (e.target.closest('button')) return;
+        if (e.target.closest('button') || e.touches.length > 1) {
+          isDragging = false;
+          return;
+        }
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         deltaX = 0;
@@ -658,6 +704,12 @@
 
       container.addEventListener('touchmove', (e) => {
         if (!isDragging) return;
+        if (e.touches.length > 1) {
+          isDragging = false;
+          track.style.transition = '';
+          setSlide(currentSlide);
+          return;
+        }
         const dx = e.touches[0].clientX - startX;
         const dy = e.touches[0].clientY - startY;
 
@@ -817,9 +869,14 @@
     }
 
     // --- Modal Controls ---
+    let hasAttemptedSubmit = false;
+
     function openContributeModal() {
+      hasAttemptedSubmit = false;
       document.getElementById('contributeModal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
+      document.getElementById('nameErrorStar')?.classList.add('hidden');
+      document.getElementById('amountErrorStar')?.classList.add('hidden');
       updateContributionFormState();
       document.getElementById('contributorName').focus();
     }
@@ -852,6 +909,18 @@
       return isNaN(val) || val <= 0 ? 0 : val;
     }
 
+    function flashInvalidField(el, starId) {
+      if (starId) document.getElementById(starId)?.classList.remove('hidden');
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.style.transition = 'box-shadow 1s ease-out';
+      el.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.25), 0 0 18px rgba(239, 68, 68, 0.35)';
+      clearTimeout(el._flashTimer);
+      el._flashTimer = setTimeout(() => {
+        el.style.boxShadow = '';
+      }, 1500);
+    }
+
     function updateContributionFormState() {
       const name = document.getElementById('contributorName').value.trim();
       const rawCustom = document.getElementById('customAmount').value.trim();
@@ -860,21 +929,30 @@
       const isAmountValid = amount >= 1 && amount <= 10000;
       const isValid = name.length > 0 && isAmountValid;
 
+      if (name.length > 0) document.getElementById('nameErrorStar')?.classList.add('hidden');
+      if (isAmountValid) document.getElementById('amountErrorStar')?.classList.add('hidden');
+
       document.querySelectorAll('[data-payment-btn]').forEach(btn => {
-        btn.disabled = !isValid;
+        btn.setAttribute('aria-disabled', String(!isValid));
       });
 
       if (!hint) return;
-      if (isValid) {
+      if (!hasAttemptedSubmit || isValid) {
         hint.classList.add('hidden');
       } else {
         hint.classList.remove('hidden');
         if (rawCustom && !isAmountValid) {
-          hint.textContent = 'Please enter an amount between $1 and $10,000.';
+          hint.textContent = "Woah there, that's way too generous. 😉 Try a smaller number.";
           hint.className = 'text-[11px] text-amber-700 font-medium mb-2';
+        } else if (!name && !isAmountValid) {
+          hint.textContent = 'Please enter your name and choose an amount.';
+          hint.className = 'text-[11px] text-red-600 font-medium mb-2';
+        } else if (!name) {
+          hint.textContent = 'Please enter your name so we know who to thank.';
+          hint.className = 'text-[11px] text-red-600 font-medium mb-2';
         } else {
-          hint.textContent = 'Enter your name and choose an amount ($1–$10,000) to continue.';
-          hint.className = 'text-[11px] text-stone-500 mb-2';
+          hint.textContent = 'Please choose or enter a gift amount.';
+          hint.className = 'text-[11px] text-red-600 font-medium mb-2';
         }
       }
     }
@@ -886,14 +964,18 @@
       const amount = getSelectedAmount();
 
       if (!name) {
+        hasAttemptedSubmit = true;
         updateContributionFormState();
-        nameInput.focus();
+        flashInvalidField(nameInput, 'nameErrorStar');
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
         return;
       }
 
       if (amount < 1 || amount > 10000) {
+        hasAttemptedSubmit = true;
         updateContributionFormState();
-        document.getElementById('customAmount').focus();
+        flashInvalidField(document.getElementById('amountSection'), 'amountErrorStar');
+        setTimeout(() => document.getElementById('customAmount').focus({ preventScroll: true }), 350);
         return;
       }
 
@@ -995,9 +1077,13 @@
       document.getElementById('paymentAmountDisplay').textContent = `$${info.amount}`;
       document.getElementById('paymentDirectLink').href = info.link;
 
-      // Generate QR Code with native deep link (bypasses browser and triggers app on camera scan)
-      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(info.qrText)}`;
-      document.getElementById('paymentQRCode').src = qrUrl;
+      // Generate QR Code locally in <2ms (falls back to qrserver if script failed to load)
+      const qrImg = document.getElementById('paymentQRCode');
+      if (window.QRious) {
+        qrImg.src = new QRious({ value: info.qrText, size: 250 }).toDataURL();
+      } else {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(info.qrText)}`;
+      }
 
       modal.classList.remove('hidden');
     }
@@ -1026,6 +1112,66 @@
       document.getElementById('pendingInfoModal').classList.add('hidden');
     }
 
+    const LIGHTBOX_GROUPS = {
+      carousel: [
+        { src: './assets/playset-main.jpg', alt: 'Wooden Backyard Playset' },
+        { src: './assets/playset-side.jpg', alt: 'Playset Swings and Slide' },
+        { src: './assets/playset-kids.jpg', alt: 'Climbing and Lookout Tower' },
+        { src: './assets/playset-measurements.jpg', alt: 'Playset Dimensions & Specs' }
+      ],
+      family: [
+        { src: './assets/family.jpg', alt: 'Matt, Nikki, and the boys' },
+        { src: './assets/boys-hug.jpg', alt: 'The boys hugging' }
+      ]
+    };
+    let lightboxGroup = null;
+    let lightboxIndex = 0;
+
+    function renderLightboxImage() {
+      const list = LIGHTBOX_GROUPS[lightboxGroup];
+      if (!list) return;
+      const item = list[lightboxIndex];
+      const img = document.getElementById('lightboxImg');
+      img.src = item.src;
+      img.alt = item.alt;
+      document.getElementById('lightboxPrevBtn').classList.toggle('hidden', lightboxIndex === 0);
+      document.getElementById('lightboxNextBtn').classList.toggle('hidden', lightboxIndex === list.length - 1);
+      const dotsEl = document.getElementById('lightboxDots');
+      if (dotsEl) {
+        dotsEl.innerHTML = list.map((_, idx) => `
+          <button onclick="openLightbox('${lightboxGroup}', ${idx})"
+            class="w-2 h-2 rounded-full ${idx === lightboxIndex ? 'bg-stone-800' : 'bg-stone-800/35'} transition-all duration-300"
+            aria-label="View image ${idx + 1}"></button>
+        `).join('');
+      }
+      if (lightboxGroup === 'carousel') {
+        setSlide(lightboxIndex);
+      }
+    }
+
+    function openLightbox(group, index) {
+      if (!LIGHTBOX_GROUPS[group]) return;
+      lightboxGroup = group;
+      lightboxIndex = Math.max(0, Math.min(LIGHTBOX_GROUPS[group].length - 1, index));
+      renderLightboxImage();
+      document.getElementById('imageLightboxModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function stepLightbox(delta) {
+      const list = LIGHTBOX_GROUPS[lightboxGroup];
+      if (!list) return;
+      const next = lightboxIndex + delta;
+      if (next < 0 || next >= list.length) return;
+      lightboxIndex = next;
+      renderLightboxImage();
+    }
+
+    function closeLightbox() {
+      document.getElementById('imageLightboxModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
     // --- Admin Controls ---
     let adminTapCount = 0;
     let adminTapTimer = null;
@@ -1042,6 +1188,9 @@
 
     function openAdminModal() {
       document.getElementById('adminModal').classList.remove('hidden');
+      if (!document.getElementById('adminAuthSection').classList.contains('hidden')) {
+        document.getElementById('adminPasscode').focus();
+      }
     }
 
     function closeAdminModal() {
@@ -1158,13 +1307,11 @@
     }
 
     async function removeEntryById(id) {
-      if (confirm('Delete this entry?')) {
-        contributions = contributions.filter(c => c.id !== id);
-        saveContributions();
-        await syncFullListToCloud();
-        renderAdminEntries();
-        renderSupporterWall();
-      }
+      contributions = contributions.filter(c => c.id !== id);
+      saveContributions();
+      await syncFullListToCloud();
+      renderAdminEntries();
+      renderSupporterWall();
     }
 
     async function syncFullListToCloud() {
@@ -1287,6 +1434,21 @@
         openAdminModal();
       }
     });
+
+    // Close open modal on Escape key, and navigate lightbox with Left/Right arrows
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('imageLightboxModal').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); return; }
+      }
+      if (e.key !== 'Escape') return;
+      if (!document.getElementById('contributeModal').classList.contains('hidden')) { e.preventDefault(); closeContributeModal(); }
+      else if (!document.getElementById('desktopPaymentModal').classList.contains('hidden')) { e.preventDefault(); closePaymentModal(); }
+      else if (!document.getElementById('thankYouModal').classList.contains('hidden')) { e.preventDefault(); closeThankYouModal(); }
+      else if (!document.getElementById('pendingInfoModal').classList.contains('hidden')) { e.preventDefault(); closePendingInfoModal(); }
+      else if (!document.getElementById('imageLightboxModal').classList.contains('hidden')) { e.preventDefault(); closeLightbox(); }
+      else if (!document.getElementById('adminModal').classList.contains('hidden')) { e.preventDefault(); closeAdminModal(); }
+    }, true);
   </script>
 </body>
 
