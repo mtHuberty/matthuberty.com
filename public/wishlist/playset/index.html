@@ -693,8 +693,7 @@
       emptyState.classList.add('hidden');
       badgeCount.textContent = `${contributions.length} Contributor${contributions.length === 1 ? '' : 's'}`;
       
-      const totalAmount = contributions.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-      summaryText.textContent = `$${totalAmount.toLocaleString()} pooled across ${contributions.length} family member${contributions.length === 1 ? '' : 's'}`;
+      summaryText.textContent = `Thank you for helping make this happen`;
       statFamilyCount.textContent = `${contributions.length} family member${contributions.length === 1 ? '' : 's'} contributing so far`;
 
       feed.innerHTML = contributions.map(item => {
@@ -727,7 +726,7 @@
               </div>
             </div>
             <div class="text-right">
-              <span class="text-sm sm:text-base font-extrabold text-stone-900">$${Number(item.amount).toLocaleString()}</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-50 text-stone-600 border border-stone-200/80">🎁 Chipped in</span>
             </div>
           </div>
         `;
