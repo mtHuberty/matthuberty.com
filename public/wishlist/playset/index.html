@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Backyard Playset for the Boys | Family Gift Registry</title>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wishlist.matthuberty.com/playset">
+  <meta property="og:title" content="Backyard Playset for the Boys (Coral Crossing XL) | Family Gift">
+  <meta property="og:description" content="Mom and Dad are getting the playset for the boys! If you'd like to chip in toward it as a family gift, chip in here.">
+  <meta property="og:image" content="https://wishlist.matthuberty.com/playset/assets/playset-main.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://wishlist.matthuberty.com/playset">
+  <meta property="twitter:title" content="Backyard Playset for the Boys (Coral Crossing XL)">
+  <meta property="twitter:description" content="Mom and Dad are getting the playset for the boys! If you'd like to chip in toward it as a family gift, chip in here.">
+  <meta property="twitter:image" content="https://wishlist.matthuberty.com/playset/assets/playset-main.jpg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#f2f8f4',
+              100: '#e1efe5',
+              500: '#2d6a4f',
+              600: '#1b4332',
+              700: '#081c15',
+            },
+            wood: {
+              50: '#faf6f0',
+              100: '#f4ede1',
+              200: '#e7d8c1',
+              600: '#8c5e34',
+              700: '#6f4518',
+            },
+            venmo: '#008CFF',
+            cashapp: '#00D632',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 antialiased min-h-screen pb-20 selection:bg-forest-100 selection:text-forest-700">
+
+  <!-- Top Announcement Bar -->
+  <header class="bg-forest-600 text-white text-xs sm:text-sm font-medium py-2.5 px-4 text-center tracking-wide">
+    🌲 Family Gift Fund • Wickey Coral Crossing XL Playset
+  </header>
+
+  <!-- Navigation / Brand Header -->
+  <nav class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🪵</span>
+      <div>
+        <h1 class="text-sm font-bold tracking-tight text-stone-900 leading-tight">Huberty Family Wishlist</h1>
+        <p class="text-[11px] text-stone-500">wishlist.matthuberty.com</p>
+      </div>
+    </div>
+    <button onclick="openAdminModal()" class="text-stone-500 hover:text-stone-800 py-1.5 px-2.5 rounded-xl border border-stone-200/80 bg-white hover:bg-stone-50 text-xs flex items-center gap-1.5 transition shadow-sm" title="Admin access">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+      </svg>
+      <span class="text-xs font-semibold">Admin</span>
+    </button>
+  </nav>
+
+  <!-- Main Hero Card -->
+  <main class="max-w-3xl mx-auto px-4 pt-2">
+    <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 overflow-hidden">
+      
+      <!-- Photo Carousel / Gallery -->
+      <div class="relative bg-stone-900 aspect-[4/3] sm:aspect-[16/10] overflow-hidden group">
+        <div id="carouselTrack" class="flex h-full transition-transform duration-500 ease-out">
+          <div class="w-full h-full flex-shrink-0 relative">
+            <img src="./assets/playset-main.jpg" alt="Wickey Coral Crossing XL Playset" class="w-full h-full object-cover">
+          </div>
+          <div class="w-full h-full flex-shrink-0 relative">
+            <img src="./assets/playset-side.jpg" alt="Playset Swings and Slide" class="w-full h-full object-cover">
+          </div>
+          <div class="w-full h-full flex-shrink-0 relative">
+            <img src="./assets/playset-kids.jpg" alt="Climbing and Lookout Tower" class="w-full h-full object-cover">
+          </div>
+          <div class="w-full h-full flex-shrink-0 relative">
+            <img src="./assets/playset-measurements.jpg" alt="Playset Dimensions & Specs" class="w-full h-full object-contain bg-white">
+          </div>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+          <button onclick="setSlide(0)" class="carousel-dot w-2 h-2 rounded-full bg-white transition-all duration-300"></button>
+          <button onclick="setSlide(1)" class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+          <button onclick="setSlide(2)" class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+          <button onclick="setSlide(3)" class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+        </div>
+
+        <!-- Carousel Nav Buttons -->
+        <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Playset Story & Framing -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Wickey PREMIUM Coral Crossing XL
+          </span>
+          <a href="https://wickey.com/backyard-playground-coral-crossing" target="_blank" rel="noopener noreferrer" class="text-xs text-stone-500 hover:text-stone-800 underline transition">
+            View on seller's site ↗
+          </a>
+        </div>
+
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight leading-snug">
+          The Boys' Backyard Playset
+        </h2>
+
+        <div class="mt-4 text-stone-600 leading-relaxed text-sm sm:text-base space-y-3">
+          <p>
+            Mom and Dad are getting this playset for the boys to turn our backyard into their favorite playground! 
+          </p>
+          <p>
+            Several family members have asked how they can contribute toward it as a gift. If you’d like to chip in, any amount is appreciated.
+          </p>
+        </div>
+
+        <!-- Big CTA Button -->
+        <div class="mt-8 pt-6 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <div id="statFamilyCount" class="text-sm font-semibold text-stone-900">Join the family gift</div>
+            <div class="text-xs text-stone-500">Venmo, Cash App, or Card</div>
+          </div>
+          <button onclick="openContributeModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-forest-600 hover:bg-forest-500 text-white font-bold text-sm shadow-md shadow-forest-600/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <span>🎁</span>
+            <span>Contribute to Playset</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- The Supporter Wall -->
+    <section class="mt-8">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+            <span>💛</span> Supporter Wall
+          </h3>
+          <p id="supporterSummaryText" class="text-xs text-stone-500">Contributions from family</p>
+        </div>
+        <span id="supporterBadgeCount" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-stone-700 shadow-sm">
+          0 Contributors
+        </span>
+      </div>
+
+      <!-- Feed Container -->
+      <div id="supporterFeed" class="space-y-2.5">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+      <!-- Empty state placeholder -->
+      <div id="emptySupporterState" class="hidden text-center py-12 px-4 rounded-3xl bg-white border border-dashed border-stone-200">
+        <span class="text-3xl">🌿</span>
+        <h4 class="mt-2 text-sm font-semibold text-stone-800">Be the first to chip in!</h4>
+        <p class="text-xs text-stone-500 mt-1 max-w-sm mx-auto">
+          Contributions from family members will show up here as they chip in.
+        </p>
+        <button onclick="openContributeModal()" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-600 text-white text-xs font-semibold hover:bg-forest-500 transition">
+          Chip in now
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Mobile CTA -->
+  <div class="fixed bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-stone-200 sm:hidden z-20 shadow-lg">
+    <button onclick="openContributeModal()" class="w-full py-3.5 rounded-2xl bg-forest-600 hover:bg-forest-500 text-white font-bold text-sm shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+      <span>🎁</span>
+      <span>Contribute to Playset</span>
+    </button>
+  </div>
+
+  <!-- Contribution Modal -->
+  <div id="contributeModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">Contribute to the Playset</h3>
+          <p class="text-xs text-stone-500">Enter your name and select an amount</p>
+        </div>
+        <button onclick="closeContributeModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-400 hover:text-stone-700 flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="contributeForm" onsubmit="handleContributionSubmit(event)" class="mt-5 space-y-5">
+        
+        <!-- Name Input -->
+        <div>
+          <label for="contributorName" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+            Your Name <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="contributorName" 
+            required 
+            maxlength="60"
+            placeholder="e.g. Grandma Sue, Uncle Dave" 
+            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-medium transition"
+          >
+        </div>
+
+        <!-- Quick Amount Pills -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+            Amount <span class="text-red-500">*</span>
+          </label>
+          <div class="grid grid-cols-4 gap-2 mb-2.5">
+            <button type="button" onclick="selectAmount(25)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="25">$25</button>
+            <button type="button" onclick="selectAmount(50)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="50">$50</button>
+            <button type="button" onclick="selectAmount(100)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="100">$100</button>
+            <button type="button" onclick="selectAmount(250)" class="amount-btn py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-700 hover:border-forest-500 hover:bg-forest-50 transition" data-amt="250">$250</button>
+          </div>
+          
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-bold">$</span>
+            <input 
+              type="number" 
+              id="customAmount" 
+              min="1" 
+              max="10000"
+              step="any"
+              placeholder="Or enter other amount" 
+              class="w-full pl-8 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20 outline-none text-sm font-semibold transition"
+              oninput="clearPillSelection()"
+            >
+          </div>
+        </div>
+
+        <!-- Payment Method Options (Venmo & Cash App front and center, Card subtle) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+            Select Payment Method
+          </label>
+          
+          <div class="space-y-2.5">
+            <!-- Venmo Button -->
+            <button 
+              type="button" 
+              onclick="proceedToPayment('venmo')" 
+              class="w-full p-3.5 rounded-2xl bg-[#008CFF] hover:bg-[#007be5] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="text-lg font-black tracking-tighter">v</span>
+                <span class="text-sm">Pay with Venmo</span>
+              </div>
+              <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">$0 fee</span>
+            </button>
+
+            <!-- Cash App Button -->
+            <button 
+              type="button" 
+              onclick="proceedToPayment('cashapp')" 
+              class="w-full p-3.5 rounded-2xl bg-[#00D632] hover:bg-[#00be2c] text-white font-bold flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="text-base font-black">$</span>
+                <span class="text-sm">Pay with Cash App</span>
+              </div>
+              <span class="text-xs bg-black/15 px-2.5 py-0.5 rounded-full font-semibold">$0 fee</span>
+            </button>
+
+            <!-- Card / Apple Pay (Subtle Secondary) -->
+            <button 
+              type="button" 
+              onclick="proceedToPayment('card')" 
+              class="w-full p-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium flex items-center justify-between transition mt-1"
+            >
+              <div class="flex items-center gap-2 text-xs">
+                <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                <span>Credit Card / Apple Pay</span>
+              </div>
+              <span class="text-[11px] text-stone-500 font-normal">2.9% + 30¢ fee</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Code / Desktop Modal -->
+  <div id="desktopPaymentModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
+      <div id="paymentHeaderIcon" class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-white text-xl font-bold mb-3">
+        <!-- icon set dynamically -->
+      </div>
+      <h3 id="paymentTitle" class="text-lg font-bold text-stone-900">Complete Payment</h3>
+      <p id="paymentSubtitle" class="text-xs text-stone-500 mt-1">Scan with your phone or open directly</p>
+
+      <div class="mt-4 p-4 bg-stone-50 rounded-2xl border border-stone-200 inline-block">
+        <img id="paymentQRCode" src="" alt="Payment QR Code" class="w-48 h-48 mx-auto rounded-lg">
+      </div>
+
+      <div class="mt-4 text-xs font-medium text-stone-700">
+        Amount: <span id="paymentAmountDisplay" class="font-bold text-stone-900 text-sm">$0</span>
+      </div>
+
+      <div class="mt-4 space-y-2">
+        <a id="paymentDirectLink" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-forest-600 text-white font-semibold text-xs block hover:bg-forest-500 transition">
+          Open in New Tab ↗
+        </a>
+        <button onclick="closePaymentModal()" class="w-full py-2.5 px-4 rounded-xl bg-stone-100 text-stone-600 font-semibold text-xs hover:bg-stone-200 transition">
+          I've Sent Payment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thank You Confirmation Toast/Modal -->
+  <div id="thankYouModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
+      <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
+        🎉
+      </div>
+      <h3 class="text-lg font-bold text-stone-900">Thank You!</h3>
+      <p id="thankYouMessage" class="text-xs text-stone-600 mt-2 leading-relaxed">
+        Your contribution has been added to the Supporter Wall as pending while payment is being confirmed.
+      </p>
+      <button onclick="closeThankYouModal()" class="mt-5 w-full py-2.5 rounded-xl bg-forest-600 hover:bg-forest-500 text-white font-semibold text-xs transition">
+        Back to Playset
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Passcode Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+        <h3 class="text-base font-bold text-stone-900">Admin Controls</h3>
+        <button onclick="closeAdminModal()" class="text-stone-400 hover:text-stone-600 text-sm">✕</button>
+      </div>
+
+      <div id="adminAuthSection" class="mt-4">
+        <p class="text-xs text-stone-500 mb-3">Enter passcode to verify contributions or add offline gifts:</p>
+        <div class="flex gap-2">
+          <input type="password" id="adminPasscode" placeholder="Enter passcode" onkeydown="if(event.key==='Enter')verifyAdminPasscode()" class="flex-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-forest-500">
+          <button onclick="verifyAdminPasscode()" class="px-4 py-2 bg-stone-800 text-white rounded-xl text-xs font-semibold hover:bg-stone-700">Unlock</button>
+        </div>
+      </div>
+
+      <div id="adminPanelSection" class="hidden mt-4 space-y-4">
+        <!-- Pending Verifications Section -->
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-900 flex items-center gap-1.5">
+              <span>⏳</span> Pending Verifications (<span id="adminPendingCount">0</span>)
+            </span>
+          </div>
+          <div id="adminPendingList" class="space-y-1.5 max-h-36 overflow-y-auto">
+            <!-- Dynamic pending list -->
+          </div>
+        </div>
+
+        <!-- Manual Contribution -->
+        <div class="p-3 bg-stone-50 rounded-xl border text-xs space-y-2">
+          <span class="font-bold text-stone-800 block">Add Manual Contribution (Cash/Check):</span>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="manualName" placeholder="Name" class="px-2.5 py-1.5 border rounded-lg text-xs">
+            <input type="number" id="manualAmount" placeholder="Amount ($)" class="px-2.5 py-1.5 border rounded-lg text-xs">
+          </div>
+          <button onclick="addManualContribution()" class="w-full py-1.5 bg-forest-600 text-white rounded-lg text-xs font-semibold hover:bg-forest-500">
+            + Add to Wall
+          </button>
+        </div>
+
+        <!-- Manage Entries -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-stone-700">Approved Entries on Wall:</span>
+            <button onclick="exportCSV()" class="text-[11px] text-forest-600 hover:underline">Export CSV</button>
+          </div>
+          <div id="adminEntriesList" class="max-h-36 overflow-y-auto space-y-2 text-xs">
+            <!-- Dynamic admin list -->
+          </div>
+        </div>
+
+        <!-- Upstash Redis Cloud Sync Settings -->
+        <div class="p-3 bg-stone-50 rounded-xl border text-xs space-y-2 border-stone-200">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-stone-800">Cloud Sync (Upstash Redis):</span>
+            <span id="cloudStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">Local Only</span>
+          </div>
+          <p class="text-[11px] text-stone-500 leading-tight">
+            Sync across all devices via Upstash Redis REST. Paste your REST URL &amp; Token below:
+          </p>
+          <input type="text" id="adminUpstashUrl" placeholder="https://xxx.upstash.io" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+          <input type="password" id="adminUpstashToken" placeholder="UPSTASH_REDIS_REST_TOKEN" class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+          <button onclick="saveCloudSettings()" class="w-full py-1.5 bg-stone-800 text-white rounded-lg text-xs font-semibold hover:bg-stone-700">
+            Connect &amp; Sync Cloud
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Configuration
+    const CONFIG = {
+      venmoHandle: 'MattHuberty',
+      cashAppHandle: 'matthewhuberty',
+      stripePaymentLink: 'https://buy.stripe.com/test_placeholder',
+      adminPasscodeHash: '7d468992b1eac372c2511b92f23b6559dcfb73ddad7bca7d35f7d8c2f5eddaf8',
+      storageKey: 'huberty_playset_contributions_v1',
+      // Upstash Redis REST credentials:
+      upstashUrl: 'https://driving-hamster-231723.upstash.io',
+      upstashToken: 'gQAAAAAAA4krAAIgcDJiZWYwOTE2YTAzYjc0ZmE4ODBjNTNjMDBlMWU4ODQ5MQ'
+    };
+
+    // Initial demo seed data (empty by default so real contributions display cleanly)
+    const DEFAULT_SEED_DATA = [];
+
+    let contributions = [];
+    let currentSlide = 0;
+    const totalSlides = 4;
+
+    function formatRelativeDate(timestamp) {
+      if (!timestamp) return 'Recently';
+      const diffMs = Date.now() - Number(timestamp);
+      const diffMinutes = Math.floor(diffMs / (1000 * 60));
+      if (diffMinutes < 1) return 'Just now';
+      if (diffMinutes < 60) return `${diffMinutes}m ago`;
+      const diffHours = Math.floor(diffMinutes / 60);
+      if (diffHours < 24) return `${diffHours}h ago`;
+      const diffDays = Math.floor(diffHours / 24);
+      if (diffDays === 1) return 'Yesterday';
+      return `${diffDays}d ago`;
+    }
+
+    // --- Upstash Redis REST API Client ---
+    async function upstashCommand(...args) {
+      const url = localStorage.getItem('huberty_upstash_url') || CONFIG.upstashUrl;
+      const token = localStorage.getItem('huberty_upstash_token') || CONFIG.upstashToken;
+      if (!url || !token) return null;
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(args)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return data.result;
+      } catch (err) {
+        console.warn('Upstash request failed:', err);
+        return null;
+      }
+    }
+
+    async function initCloud() {
+      const url = localStorage.getItem('huberty_upstash_url') || CONFIG.upstashUrl;
+      const token = localStorage.getItem('huberty_upstash_token') || CONFIG.upstashToken;
+
+      if (url && token) {
+        updateCloudBadge(true);
+        await loadFromCloud();
+      } else {
+        updateCloudBadge(false);
+      }
+    }
+
+    function updateCloudBadge(isConnected) {
+      const badge = document.getElementById('cloudStatusBadge');
+      if (badge) {
+        if (isConnected) {
+          badge.textContent = 'Upstash Connected';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold';
+        } else {
+          badge.textContent = 'Local Only';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-stone-200 text-stone-600';
+        }
+      }
+    }
+
+    async function loadFromCloud() {
+      try {
+        const items = await upstashCommand('LRANGE', 'huberty_playset_contributions', '0', '-1');
+        if (items && Array.isArray(items)) {
+          contributions = items.map(str => {
+            try { return JSON.parse(str); } catch (e) { return null; }
+          }).filter(Boolean);
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(contributions));
+          renderSupporterWall();
+          updateCloudBadge(true);
+        }
+      } catch (e) {
+        console.warn('Failed to load from Upstash:', e);
+      }
+    }
+
+    // --- Carousel Functions ---
+    function setSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      document.getElementById('carouselTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.classList.remove('bg-white/50');
+          dot.classList.add('bg-white');
+        } else {
+          dot.classList.remove('bg-white');
+          dot.classList.add('bg-white/50');
+        }
+      });
+    }
+
+    function nextSlide() { setSlide(currentSlide + 1); }
+    function prevSlide() { setSlide(currentSlide - 1); }
+
+    // --- State & Storage ---
+    function loadContributions() {
+      const saved = localStorage.getItem(CONFIG.storageKey);
+      if (saved) {
+        try {
+          contributions = JSON.parse(saved);
+        } catch (e) {
+          contributions = [...DEFAULT_SEED_DATA];
+        }
+      } else {
+        contributions = [...DEFAULT_SEED_DATA];
+        saveContributions();
+      }
+      renderSupporterWall();
+    }
+
+    function saveContributions() {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(contributions));
+      renderSupporterWall();
+    }
+
+    // --- Supporter Wall Rendering ---
+    function getInitials(name) {
+      if (!name) return '??';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderSupporterWall() {
+      const feed = document.getElementById('supporterFeed');
+      const emptyState = document.getElementById('emptySupporterState');
+      const badgeCount = document.getElementById('supporterBadgeCount');
+      const summaryText = document.getElementById('supporterSummaryText');
+      const statFamilyCount = document.getElementById('statFamilyCount');
+
+      if (!feed) return;
+
+      if (contributions.length === 0) {
+        feed.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        badgeCount.textContent = '0 Contributors';
+        summaryText.textContent = 'Contributions from family';
+        statFamilyCount.textContent = 'Join the family gift';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      badgeCount.textContent = `${contributions.length} Contributor${contributions.length === 1 ? '' : 's'}`;
+      
+      const totalAmount = contributions.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      summaryText.textContent = `$${totalAmount.toLocaleString()} pooled across ${contributions.length} family member${contributions.length === 1 ? '' : 's'}`;
+      statFamilyCount.textContent = `${contributions.length} family member${contributions.length === 1 ? '' : 's'} contributing so far`;
+
+      feed.innerHTML = contributions.map(item => {
+        const initials = getInitials(item.name);
+        const isApproved = item.status === 'approved';
+        return `
+          <div class="flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-white border border-stone-200/70 shadow-sm transition hover:border-stone-300">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-forest-50 border border-forest-100 text-forest-600 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                ${initials}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="text-sm font-bold text-stone-900 leading-snug">${escapeHTML(item.name)}</h4>
+                  ${isApproved ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified
+                    </span>
+                  ` : `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                      <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span> Pending
+                    </span>
+                  `}
+                </div>
+                <div class="flex items-center gap-2 text-[11px] text-stone-500 mt-0.5">
+                  <span>${escapeHTML(item.timestamp ? formatRelativeDate(item.timestamp) : (item.date || 'Recently'))}</span>
+                  ${item.method ? `<span>•</span><span class="capitalize text-stone-400">${escapeHTML(item.method)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm sm:text-base font-extrabold text-stone-900">$${Number(item.amount).toLocaleString()}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Modal Controls ---
+    function openContributeModal() {
+      document.getElementById('contributeModal').classList.remove('hidden');
+      document.getElementById('contributorName').focus();
+    }
+
+    function closeContributeModal() {
+      document.getElementById('contributeModal').classList.add('hidden');
+    }
+
+    function selectAmount(amt) {
+      document.querySelectorAll('.amount-btn').forEach(btn => {
+        if (Number(btn.dataset.amt) === amt) {
+          btn.classList.add('border-forest-600', 'bg-forest-50', 'text-forest-700');
+        } else {
+          btn.classList.remove('border-forest-600', 'bg-forest-50', 'text-forest-700');
+        }
+      });
+      document.getElementById('customAmount').value = amt;
+    }
+
+    function clearPillSelection() {
+      document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.classList.remove('border-forest-600', 'bg-forest-50', 'text-forest-700');
+      });
+    }
+
+    function getSelectedAmount() {
+      const val = parseFloat(document.getElementById('customAmount').value);
+      return isNaN(val) || val <= 0 ? 0 : val;
+    }
+
+    // --- Payment Flow Execution ---
+    function proceedToPayment(method) {
+      const nameInput = document.getElementById('contributorName');
+      const name = nameInput.value.trim().slice(0, 60);
+      const amount = getSelectedAmount();
+
+      if (!name) {
+        alert('Please enter your name so we know who to thank!');
+        nameInput.focus();
+        return;
+      }
+
+      if (amount <= 0 || amount > 10000) {
+        alert('Please enter a valid contribution amount between $1 and $10,000.');
+        document.getElementById('customAmount').focus();
+        return;
+      }
+
+      const validMethod = ['venmo', 'cashapp', 'card', 'offline'].includes(method) ? method : 'venmo';
+
+      // Record contribution as pending confirmation
+      const newEntry = {
+        id: Date.now().toString(),
+        name: name,
+        amount: Math.round(amount * 100) / 100,
+        method: validMethod,
+        status: 'pending',
+        timestamp: Date.now()
+      };
+      contributions.unshift(newEntry);
+      saveContributions();
+
+      // Sync to Upstash Redis if configured
+      upstashCommand('LPUSH', 'huberty_playset_contributions', JSON.stringify(newEntry));
+
+      closeContributeModal();
+
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (method === 'venmo') {
+        const note = encodeURIComponent("Boys Playset");
+        const venmoDeepLink = `venmo://paycharge?txn=pay&recipients=${CONFIG.venmoHandle}&amount=${amount}&note=${note}`;
+        const venmoWebFallback = `https://venmo.com/${CONFIG.venmoHandle}`;
+
+        if (isMobile) {
+          // Attempt app deep link on mobile
+          window.location.href = venmoDeepLink;
+          setTimeout(() => {
+            showThankYou(name, amount, 'Venmo');
+          }, 1200);
+        } else {
+          // Show desktop QR modal (encoded with native venmo:// deep link)
+          showDesktopPayment({
+            title: 'Pay with Venmo',
+            subtitle: 'Scan with your phone camera to open the Venmo app',
+            color: '#008CFF',
+            icon: 'v',
+            amount: amount,
+            link: venmoWebFallback,
+            qrText: venmoDeepLink
+          });
+        }
+      } else if (method === 'cashapp') {
+        const cashAppDeepLink = `https://cash.app/$${CONFIG.cashAppHandle}/${amount}`;
+
+        if (isMobile) {
+          window.location.href = cashAppDeepLink;
+          setTimeout(() => {
+            showThankYou(name, amount, 'Cash App');
+          }, 1200);
+        } else {
+          showDesktopPayment({
+            title: 'Pay with Cash App',
+            subtitle: 'Scan with your phone camera to open Cash App',
+            color: '#00D632',
+            icon: '$',
+            amount: amount,
+            link: cashAppDeepLink,
+            qrText: cashAppDeepLink
+          });
+        }
+      } else if (method === 'card') {
+        if (CONFIG.stripePaymentLink && !CONFIG.stripePaymentLink.includes('placeholder')) {
+          window.location.href = CONFIG.stripePaymentLink;
+        } else {
+          alert('Card/Apple Pay link is being finalized. In the meantime, please use Venmo or Cash App ($0 fee)!');
+          openContributeModal();
+        }
+      }
+    }
+
+    function showDesktopPayment(info) {
+      const modal = document.getElementById('desktopPaymentModal');
+      const headerIcon = document.getElementById('paymentHeaderIcon');
+      headerIcon.style.backgroundColor = info.color;
+      headerIcon.textContent = info.icon;
+      document.getElementById('paymentTitle').textContent = info.title;
+      if (info.subtitle && document.getElementById('paymentSubtitle')) {
+        document.getElementById('paymentSubtitle').textContent = info.subtitle;
+      }
+      document.getElementById('paymentAmountDisplay').textContent = `$${info.amount}`;
+      document.getElementById('paymentDirectLink').href = info.link;
+
+      // Generate QR Code with native deep link (bypasses browser and triggers app on camera scan)
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(info.qrText)}`;
+      document.getElementById('paymentQRCode').src = qrUrl;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('desktopPaymentModal').classList.add('hidden');
+      showThankYou();
+    }
+
+    function showThankYou(name, amount, method) {
+      const modal = document.getElementById('thankYouModal');
+      document.getElementById('thankYouMessage').textContent = 
+        `Thank you${name ? ' ' + name : ''}! Your contribution has been added to the Supporter Wall as pending while payment is being confirmed.`;
+      modal.classList.remove('hidden');
+    }
+
+    function closeThankYouModal() {
+      document.getElementById('thankYouModal').classList.add('hidden');
+    }
+
+    // --- Admin Controls ---
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    async function sha256(str) {
+      const buf = new TextEncoder().encode(str);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', buf);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function verifyAdminPasscode() {
+      const pass = document.getElementById('adminPasscode').value.trim();
+      const enteredHash = await sha256(pass);
+      if (enteredHash === CONFIG.adminPasscodeHash) {
+        document.getElementById('adminAuthSection').classList.add('hidden');
+        document.getElementById('adminPanelSection').classList.remove('hidden');
+        renderAdminEntries();
+      } else {
+        alert('Incorrect passcode');
+      }
+    }
+
+    function renderAdminEntries() {
+      const pendingList = document.getElementById('adminPendingList');
+      const pendingCount = document.getElementById('adminPendingCount');
+      const list = document.getElementById('adminEntriesList');
+
+      const pending = contributions.filter(item => item.status === 'pending');
+      const approved = contributions.filter(item => item.status === 'approved');
+
+      if (pendingCount) pendingCount.textContent = pending.length;
+
+      if (pendingList) {
+        if (pending.length === 0) {
+          pendingList.innerHTML = '<div class="text-stone-400 text-[11px] py-1">No pending verifications.</div>';
+        } else {
+          pendingList.innerHTML = pending.map(item => {
+            const safeId = String(item.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+            const safeMethod = escapeHTML(item.method || 'venmo');
+            const safeAmount = Number(item.amount) || 0;
+            return `
+            <div class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-amber-200 shadow-sm">
+              <div>
+                <span class="font-bold text-stone-900">${escapeHTML(item.name)}</span>
+                <span class="text-stone-700 font-bold ml-1">$${safeAmount}</span>
+                <span class="text-[10px] text-stone-400 capitalize block">${safeMethod} • ${escapeHTML(item.timestamp ? formatRelativeDate(item.timestamp) : 'Recently')}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="approveEntry('${safeId}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-[11px] shadow-sm transition">✓ Confirm</button>
+                <button onclick="removeEntryById('${safeId}')" class="px-2 py-1 bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-red-600 rounded-lg font-semibold text-[11px] transition">✕</button>
+              </div>
+            </div>
+          `;
+          }).join('');
+        }
+      }
+
+      if (list) {
+        if (approved.length === 0) {
+          list.innerHTML = '<div class="text-stone-400 py-1">No approved entries on wall yet.</div>';
+        } else {
+          list.innerHTML = approved.map(item => {
+            const safeId = String(item.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+            const safeMethod = escapeHTML(item.method || 'offline');
+            const safeAmount = Number(item.amount) || 0;
+            return `
+            <div class="flex items-center justify-between p-2 bg-stone-100 rounded-lg">
+              <div>
+                <span class="font-bold text-stone-800">${escapeHTML(item.name)}</span>
+                <span class="text-stone-500 text-[11px] ml-1">($${safeAmount})</span>
+                <span class="text-[10px] text-stone-400 capitalize block">${safeMethod}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="revertEntry('${safeId}')" class="px-2 py-1 bg-stone-200 hover:bg-stone-300 text-stone-700 rounded font-semibold text-[11px] transition" title="Move back to pending">Revert</button>
+                <button onclick="removeEntryById('${safeId}')" class="text-red-500 hover:text-red-700 font-bold px-2 py-1">Delete</button>
+              </div>
+            </div>
+          `;
+          }).join('');
+        }
+      }
+    }
+
+    async function approveEntry(id) {
+      const item = contributions.find(c => c.id === id);
+      if (item) {
+        item.status = 'approved';
+        saveContributions();
+        await syncFullListToCloud();
+        renderAdminEntries();
+        renderSupporterWall();
+      }
+    }
+
+    async function revertEntry(id) {
+      const item = contributions.find(c => c.id === id);
+      if (item) {
+        item.status = 'pending';
+        saveContributions();
+        await syncFullListToCloud();
+        renderAdminEntries();
+        renderSupporterWall();
+      }
+    }
+
+    async function removeEntryById(id) {
+      if (confirm('Delete this entry?')) {
+        contributions = contributions.filter(c => c.id !== id);
+        saveContributions();
+        await syncFullListToCloud();
+        renderAdminEntries();
+        renderSupporterWall();
+      }
+    }
+
+    async function syncFullListToCloud() {
+      await upstashCommand('DEL', 'huberty_playset_contributions');
+      if (contributions.length > 0) {
+        await upstashCommand('RPUSH', 'huberty_playset_contributions', ...contributions.map(c => JSON.stringify(c)));
+      }
+    }
+
+    async function addManualContribution() {
+      const name = document.getElementById('manualName').value.trim();
+      const amount = parseFloat(document.getElementById('manualAmount').value);
+
+      if (!name || isNaN(amount) || amount <= 0) {
+        alert('Enter a valid name and positive amount');
+        return;
+      }
+
+      const newEntry = {
+        id: Date.now().toString(),
+        name: name,
+        amount: amount,
+        method: 'offline',
+        status: 'approved',
+        timestamp: Date.now()
+      };
+      contributions.unshift(newEntry);
+      saveContributions();
+
+      await syncFullListToCloud();
+      renderAdminEntries();
+      renderSupporterWall();
+
+      document.getElementById('manualName').value = '';
+      document.getElementById('manualAmount').value = '';
+    }
+
+    async function saveCloudSettings() {
+      const url = document.getElementById('adminUpstashUrl').value.trim();
+      const token = document.getElementById('adminUpstashToken').value.trim();
+      if (!url || !token) {
+        alert('Please enter both Upstash REST URL and Token.');
+        return;
+      }
+      localStorage.setItem('huberty_upstash_url', url);
+      localStorage.setItem('huberty_upstash_token', token);
+
+      const testResult = await upstashCommand('PING');
+      if (testResult === 'PONG') {
+        updateCloudBadge(true);
+        await loadFromCloud();
+        alert('Connected to Upstash Redis! Contributions will now sync across family devices.');
+      } else {
+        alert('Could not connect to Upstash. Please check the URL and Token.');
+      }
+    }
+
+    function exportCSV() {
+      let csv = 'ID,Name,Amount,Method,Date\n';
+      contributions.forEach(c => {
+        csv += `"${c.id}","${c.name.replace(/"/g, '""')}",${c.amount},"${c.method || ''}","${c.date || ''}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `playset-contributions-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadContributions();
+      initCloud();
+
+      // Pre-fill cloud inputs if saved
+      const storedUrl = localStorage.getItem('huberty_upstash_url') || CONFIG.upstashUrl;
+      const storedToken = localStorage.getItem('huberty_upstash_token') || CONFIG.upstashToken;
+      if (document.getElementById('adminUpstashUrl')) document.getElementById('adminUpstashUrl').value = storedUrl || '';
+      if (document.getElementById('adminUpstashToken')) document.getElementById('adminUpstashToken').value = storedToken || '';
+
+      // Direct admin link support via URL hash (e.g. wishlist.matthuberty.com/playset#admin)
+      if (window.location.hash === '#admin') {
+        openAdminModal();
+      }
+    });
+  </script>
+</body>
+</html>
