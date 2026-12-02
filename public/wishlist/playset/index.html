@@ -866,7 +866,7 @@
                 </div>
                 <div class="flex items-center gap-2 text-[11px] text-stone-500 mt-0.5">
                   <span>${escapeHTML(item.timestamp ? formatRelativeDate(item.timestamp) : (item.date || 'Recently'))}</span>
-                  ${item.method ? `<span>•</span><span class="capitalize text-stone-400">${escapeHTML(item.method)}</span>` : ''}
+                  ${item.method && item.method !== 'offline' ? `<span>•</span><span class="capitalize text-stone-400">${escapeHTML(item.method)}</span>` : ''}
                 </div>
               </div>
             </div>
